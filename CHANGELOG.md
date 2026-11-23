@@ -1,5 +1,16 @@
 # Changelog
 
+## Hosted engine - 2026-11-24
+
+No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine behind all three changed:
+
+- **Monthly, daily, and hourly Four Transformations now use the real calendar month, day, and hour stem** (the stem of `真实干支`), matching iztro and 文墨天机. Before this, those three levels looked up the transformations from the palace-code stem (`宫位编号`), which agreed with iztro on only about one day in ten. Decade, minor-cycle, annual, and natal transformations are unchanged.
+- Cross-checked day by day against iztro 2.5.8 on three charts from 2025-06 to 2028-12, including leap months and the weeks before Chinese New Year: palace positions and transformations all match. The one intended difference is the 庚 stem, where FateStar keeps the San He assignment (化科 天同, 化忌 太阴).
+- When no target date is given, "today" is now taken in Beijing time (UTC+8) and resolved from the solar date, so the default daily and hourly levels are also correct in the second half of a leap month.
+- The live contract check now asserts that each of the monthly, daily, and hourly levels reports the 化禄 star of its own real stem.
+- The live contract check accepts the current hosted server (`fatestar` 3.x), which also exposes account tools next to the three charting tools.
+- Docs: `宫位编号` is a palace code only; it is no longer described as the stem used for transformations.
+
 ## 2.3.0 - 2026-08-01
 
 - Added native MCP `outputSchema`, behavior annotations, and `structuredContent` while preserving legacy JSON text.

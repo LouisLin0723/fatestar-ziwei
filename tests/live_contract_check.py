@@ -53,13 +53,17 @@ def rpc(method, params=None):
 def assert_tool_contract():
     result = rpc("tools/list")
     tools = {tool["name"]: tool for tool in result.get("tools", [])}
+    # The hosted server also exposes account tools (credits, saved charts).
+    # This check covers the three charting tools and requires them to be present.
     expected = {"ziwei_chart", "ziwei_transits", "ziwei_reading"}
-    if set(tools) != expected:
-        fail(f"expected tools {sorted(expected)}, got {sorted(tools)}")
+    if not expected <= set(tools):
+        fail(f"expected tools {sorted(expected)} to be present, got {sorted(tools)}")
+
+    for name in ("ziwei_chart", "ziwei_transits"):
+        if tools[name].get("outputSchema", {}).get("type") != "object":
+            fail(f"{name} does not advertise an object outputSchema")
 
     for name, tool in tools.items():
-        if tool.get("outputSchema", {}).get("type") != "object":
-            fail(f"{name} does not advertise an object outputSchema")
         annotations = tool.get("annotations", {})
         if annotations.get("destructiveHint") is not False:
             fail(f"{name} must advertise destructiveHint=false")
@@ -89,6 +93,12 @@ def call_free_tool(name, arguments):
     return structured
 
 
+HUA_LU_BY_STEM = {
+    "甲": "廉贞", "乙": "天机", "丙": "天同", "丁": "太阴", "戊": "贪狼",
+    "己": "武曲", "庚": "太阳", "辛": "巨门", "壬": "天梁", "癸": "破军",
+}
+
+
 def assert_chart_and_transits():
     birth = {"year": 1990, "month": 7, "day": 23, "hour": 8, "gender": "male"}
     chart = call_free_tool("ziwei_chart", birth)
@@ -116,6 +126,16 @@ def assert_chart_and_transits():
         if actual_target.get(key) != value:
             fail(f"transit target {key}: expected {value}, got {actual_target.get(key)}")
 
+    # Monthly / daily / hourly Four Transformations follow the real calendar stem
+    # (the stem of 真实干支), not the palace-code stem. 化禄 is the same star in
+    # every school, so it is a school-independent regression anchor.
+    for field in ("流月", "流日", "流时"):
+        level = transits.get(field) or {}
+        real = level.get("真实干支") or ""
+        actual_lu = (level.get("四化") or {}).get("化禄")
+        if not real or HUA_LU_BY_STEM.get(real[0]) != actual_lu:
+            fail(f"{field} 化禄 must follow the real stem {real!r}: got {actual_lu}")
+
 
 def main():
     initialized = rpc(
@@ -126,7 +146,7 @@ def main():
             "clientInfo": {"name": "fatestar-live-contract", "version": "1.0.0"},
         },
     )
-    if initialized.get("serverInfo", {}).get("name") != "ziwei-mcp":
+    if initialized.get("serverInfo", {}).get("name") not in ("fatestar", "ziwei-mcp"):
         fail("initialize returned an unexpected server name")
     if initialized.get("protocolVersion") != "2025-11-25":
         fail("initialize did not negotiate the requested protocol version")

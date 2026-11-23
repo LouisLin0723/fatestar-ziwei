@@ -23,11 +23,12 @@ python tests/live_contract_check.py
 The script verifies:
 
 - MCP initialization and the advertised protocol version;
-- the exact three-tool inventory;
-- `outputSchema` and behavior annotations;
+- that the three charting tools (`ziwei_chart`, `ziwei_transits`, `ziwei_reading`) are present;
+- `outputSchema` on the two free charting tools, and behavior annotations on every tool;
 - equality between native `structuredContent` and legacy JSON text;
 - a fixed natal-chart regression case with 12 palaces and Four Transformations;
-- the presence of all six transit levels for a fixed target date.
+- the presence of all six transit levels for a fixed target date;
+- that the monthly, daily, and hourly levels each report the 化禄 star of their own real calendar stem (`真实干支`), not of the palace code.
 
 Set `FATESTAR_MCP_URL` to test another deployment, for example a local preview.
 

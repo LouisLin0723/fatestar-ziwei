@@ -117,7 +117,7 @@ All three routes use the same FateStar engine. Pick the interface that fits your
 | Capability | Cost | Notes |
 | --- | --- | --- |
 | Natal chart | Free | Solar or lunar input, 12 palaces, 102 stars, brightness, Four Transformations |
-| Six-level transits | Free | Decade, minor cycle, year, month, day, and hour |
+| Six-level transits | Free | Decade, minor cycle, year, month, day, and hour. Monthly, daily, and hourly Four Transformations use the real calendar stem, cross-checked against iztro |
 | True solar time | Free | Enabled with longitude and timezone input |
 | Zheng Da Qian reading | Credits | FateStar knowledge engine and hosted reading service |
 

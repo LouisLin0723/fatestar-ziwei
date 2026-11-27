@@ -51,6 +51,10 @@ FateStar is deliberately narrow: it makes Zi Wei chart data easy to use from an 
 
 These are different deployment choices, not a claim that one school or engine is universally more accurate.
 
+Checked against the open-source iztro library on 5,000 random birthdays: no structural differences; the remaining differences fall into four documented school/convention categories. Details and data: https://www.fatestar.top/ziwei-doushu/learn/statistics
+
+Prefer a web page? Cast a chart in the browser without an account: https://www.fatestar.top/en/try (繁體 https://www.fatestar.top/zh-TW/try).
+
 ## Quick start
 
 ### Agent Skill

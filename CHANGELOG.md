@@ -1,5 +1,14 @@
 # Changelog
 
+## Hosted engine - 2026-12-01
+
+No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:
+
+- **The natal real pillars (`真实出生四柱`) now switch year and month at the exact solar-term moment**, not at the start of the day. The year pillar changes at 立春 and the month pillar at each 节, both compared in Beijing time (UTC+8). Before this, the whole 立春 or 节 day counted as the new year or month, so births earlier that day got the wrong year and month pillar. Example: 2024-02-04 10:00 (立春 was 16:27) is now 癸卯 乙丑, previously 甲辰 丙寅.
+- With `--tz` / `timezoneOffset`, the birth clock time is first converted to Beijing time, because a solar term is an astronomical instant; true solar time is not used for this comparison.
+- Ziwei placement is unchanged (it uses the lunar year). Only the four-pillar block of the natal output is affected.
+- Docs: `--minute` now notes that it also decides the natal year and month pillar on a solar-term day.
+
 ## Hosted engine - 2026-11-24
 
 No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine behind all three changed:

@@ -20,7 +20,7 @@ Never call `reading`, or any other paid endpoint, until the user explicitly choo
 Require these fields and ask for any that are missing. Do not guess them:
 
 - birth year, month, and day;
-- birth hour from `0` to `23`;
+- birth hour from `0` to `23` (a birth from 23:00 to 23:59 counts as the next day's Zi hour: the lunar day and the day pillar both move to the next day, as in 文墨天机 and most Ziwei software);
 - gender: `male` or `female`.
 
 Use `solar` as the calendar unless the user says the date is lunar. Accept birth minute, longitude, and timezone when the user wants true-solar-time correction.

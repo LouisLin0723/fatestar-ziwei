@@ -1,5 +1,15 @@
 # Changelog
 
+## Hosted engine - 2026-12-02 (late Zi hour)
+
+No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:
+
+- **A birth from 23:00 to 23:59 (late Zi hour, 晚子时) now counts as the next day's Zi hour.** The lunar day, the day pillar, and the hour pillar all come from the next day, matching 文墨天机 and most Ziwei software. Before this, the lunar day and day pillar stayed on the birth date while the hour pillar used the next day's Zi hour.
+- Example: 1995-03-10 23:30 now gives lunar 二月十一, day pillar 辛丑, hour pillar 戊子, the same as 1995-03-11 00:30. Previously it gave lunar 二月初十 and day pillar 庚子.
+- With `--longitude`, the corrected true solar time decides the hour. For example, 23:30 clock time in Chengdu (104.07°E) or Urumqi (87.62°E) is 亥时 of the same day, and 00:30 in Chengdu is the late Zi hour of the previous evening, which now also lands on the clock date.
+- Lunar input follows the same rule: lunar 1995-02-10 23:30 gives the same chart as lunar 1995-02-11 00:30.
+- Docs: `--hour` notes the late Zi hour rule.
+
 ## Hosted engine - 2026-12-01 (patterns)
 
 No client change. The hosted engine's natal pattern list changed:

@@ -1,5 +1,12 @@
 # Changelog
 
+## Hosted engine - 2026-12-01 (patterns)
+
+No client change. The hosted engine's natal pattern list changed:
+
+- **`禄逢两杀` no longer appears on every chart.** Its old condition ("禄存 flanked by 擎羊 and 陀罗") is always true by construction, because 擎羊 and 陀罗 are always placed one palace on either side of 禄存. It now follows the classical note "禄坐空亡又逢空劫杀星": 禄存 or 化禄 sits in a palace that also holds 截路/空亡 and 地空 or 地劫. On a 720-chart sample the hit rate went from 720/720 to 22/720.
+- Only the `格局` list is affected; star placement is unchanged.
+
 ## Hosted engine - 2026-12-01
 
 No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:

@@ -13,7 +13,7 @@ A Zi Wei-focused hosted MCP for AI agents. One URL; no local server, package ins
 
 ![FateStar Ziwei Agent Skill, hosted MCP, and REST API preview](./assets/fatestar-ziwei-social-preview.png)
 
-Natal charts and six-level transits work anonymously. The optional Zheng Da Qian reading uses a FateStar API key and credits.
+Natal charts and six-level transits work anonymously. The optional Zheng Da Qian reading uses a FateStar API key and coins.
 
 ## Try it now
 
@@ -35,7 +35,7 @@ The agent calls FateStar and returns:
 - a natal chart with 12 palaces, stars, brightness, and Four Transformations;
 - true-solar-time correction when longitude and timezone are supplied;
 - decade, minor-cycle, annual, monthly, daily, and hourly transits;
-- an optional Zheng Da Qian reading when a valid key and credits are available.
+- an optional Zheng Da Qian reading when a valid key and coins are available.
 
 If the live result is useful, [star the repository](https://github.com/LouisLin0723/fatestar-ziwei). It helps other agent developers find the free endpoint.
 
@@ -123,7 +123,7 @@ All three routes use the same FateStar engine. Pick the interface that fits your
 | Natal chart | Free | Solar or lunar input, 12 palaces, 102 stars, brightness, Four Transformations |
 | Six-level transits | Free | Decade, minor cycle, year, month, day, and hour. Monthly, daily, and hourly Four Transformations use the real calendar stem, cross-checked against iztro |
 | True solar time | Free | Enabled with longitude and timezone input |
-| Zheng Da Qian reading | Credits | FateStar knowledge engine and hosted reading service |
+| Zheng Da Qian reading | Coins | FateStar knowledge engine and hosted reading service |
 
 The Skill ships Python, Node.js, PowerShell, and Bash clients. Python and Node.js use their standard libraries and require no package install.
 
@@ -153,7 +153,7 @@ Use `python scripts/ziwei_cli.py doc` for the offline interface reference. Equiv
 
 `chart` and `transits` are free with or without a key. A key only attributes those free calls to your account.
 
-`reading` requires an `FSFSKey` and may consume credits. Create a key in the [FateStar developer center](https://www.fatestar.top/finance/developer). Store it outside source control:
+`reading` requires an `FSFSKey` and may consume coins. Create a key in the [FateStar developer center](https://www.fatestar.top/finance/developer). Store it outside source control:
 
 ```bash
 export FATESTAR_API_KEY="FSFSKey_your_key"

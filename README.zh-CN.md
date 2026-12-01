@@ -13,7 +13,7 @@
 
 ![FateStar 紫微斗数 Agent Skill、远程 MCP 与 REST API 预览](./assets/fatestar-ziwei-social-preview.png)
 
-本命盘与六层运限免费、支持匿名调用。「郑大钱」解读需要 FateStar API Key，并按积分规则计费。
+本命盘与六层运限免费、支持匿名调用。「郑大钱」解读需要 FateStar API Key，并按金币规则计费。
 
 ## 立即体验
 
@@ -35,7 +35,7 @@ Agent 会调用 FateStar，并返回：
 - 十二宫、星曜、庙旺亮度与生年四化；
 - 传入经度与时区后的真太阳时修正；
 - 大限、小限、流年、流月、流日、流时；
-- 配置有效 Key 且积分足够时，可选用「郑大钱」解读。
+- 配置有效 Key 且金币足够时，可选用「郑大钱」解读。
 
 如果现场结果对你有用，欢迎[点一个 Star](https://github.com/LouisLin0723/fatestar-ziwei)，让更多 Agent 开发者找到这个免费端点。
 
@@ -119,7 +119,7 @@ curl "https://www.fatestar.top/api/ziwei?year=1990&month=7&day=23&hour=8&gender=
 | 本命盘 | 免费 | 公历/农历、十二宫、102 颗星、庙旺亮度、生年四化 |
 | 六层运限 | 免费 | 大限、小限、流年、流月、流日、流时。流月 / 流日 / 流时四化用真实月干 / 日干 / 时干，已与 iztro 逐日比对 |
 | 真太阳时 | 免费 | 传入经度与时区后启用 |
-| 郑大钱解读 | 积分 | FateStar 知识引擎与托管解读服务 |
+| 郑大钱解读 | 金币 | FateStar 知识引擎与托管解读服务 |
 
 Skill 提供 Python、Node.js、PowerShell、Bash 四套客户端。Python 与 Node.js 只使用标准库，无需安装额外包。
 
@@ -149,7 +149,7 @@ python scripts/ziwei_cli.py reading \
 
 `chart` 与 `transits` 无论是否带 Key 都免费。带 Key 只用于把免费调用归属到你的账号。
 
-`reading` 需要 `FSFSKey`，并可能消耗积分。可在 [FateStar 开发者中心](https://www.fatestar.top/finance/developer)创建。Key 应放在源码之外：
+`reading` 需要 `FSFSKey`，并可能消耗金币。可在 [FateStar 开发者中心](https://www.fatestar.top/finance/developer)创建。Key 应放在源码之外：
 
 ```bash
 export FATESTAR_API_KEY="FSFSKey_your_key"

@@ -11,9 +11,9 @@ Use the bundled CLI to request deterministic Zi Wei Dou Shu chart data from Fate
 
 - Use `chart` for a natal chart. It is free and works anonymously.
 - Use `transits` for decade, minor-cycle, annual, monthly, daily, and hourly transit data. It is free and works anonymously.
-- Offer `reading` only when the user wants the hosted Zheng Da Qian interpretation. It requires an `FSFSKey` and may consume credits.
+- Offer `reading` only when the user wants the hosted Zheng Da Qian interpretation. It requires an `FSFSKey` and may consume coins.
 
-Never call `reading`, or any other paid endpoint, until the user explicitly chooses it and acknowledges that credits may be consumed. A request such as “看事业运” is not consent to spend credits: use the free chart data first, then offer the paid reading as an option.
+Never call `reading`, or any other paid endpoint, until the user explicitly chooses it and acknowledges that coins may be consumed. A request such as “看事业运” is not consent to spend coins: use the free chart data first, then offer the paid reading as an option.
 
 ## Collect input
 
@@ -43,7 +43,7 @@ If `<skill_dir>/runtime.conf` exists, follow its configured runtime and command.
 # Free transits for 2026
 <cmd> transits --year 1990 --month 7 --day 23 --hour 8 --gender male --target-year 2026
 
-# Optional hosted reading; confirm possible credit use first
+# Optional hosted reading; confirm possible coin use first
 <cmd> reading --year 1990 --month 7 --day 23 --hour 8 --gender male --question "Should I change jobs this year?"
 ```
 
@@ -54,7 +54,7 @@ Read the key from `FATESTAR_API_KEY`, a local `.env`, or the explicit `--api_key
 The CLI sends `X-FateStar-Client: skill/2.3.0`. A key on `chart` or `transits` only attributes the free request; it does not make those operations paid.
 
 - On `401`, stop and ask the user to verify or replace the key.
-- On `402`, do not retry the paid request. Report that credits are insufficient and offer the free chart workflow.
+- On `402`, do not retry the paid request. Report that coins are insufficient and offer the free chart workflow.
 - On timeouts or `5xx` errors, report the failure without inventing chart data.
 
 ## Interpret safely

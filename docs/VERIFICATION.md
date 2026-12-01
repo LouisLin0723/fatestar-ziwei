@@ -32,4 +32,4 @@ The script verifies:
 
 Set `FATESTAR_MCP_URL` to test another deployment, for example a local preview.
 
-The check never calls `ziwei_reading`, so it does not use an API key or paid credits. It validates transport and deterministic regression fixtures; it is not proof of universal metaphysical accuracy, a comparison of schools, or an AI-reading quality benchmark.
+The check never calls `ziwei_reading`, so it does not use an API key or paid coins. It validates transport and deterministic regression fixtures; it is not proof of universal metaphysical accuracy, a comparison of schools, or an AI-reading quality benchmark.

@@ -174,7 +174,7 @@ def cmd_reading(args):
     if not api_key:
         print(
             "郑大钱解读需要 FSFSKey（尚未配置）。\n"
-            "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领积分 →\n"
+            "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领金币 →\n"
             "开发者中心创建 FSFSKey → 写进 .env (FATESTAR_API_KEY=) 或用 --api_key 传入。\n"
             "在此之前可用 `chart` 免费排盘，再由 Agent 自身模型解释。",
             file=sys.stderr,
@@ -199,7 +199,7 @@ def cmd_reading(args):
         print(reading)
         used, after = data.get("creditsUsed"), data.get("balanceAfter")
         if used is not None or after is not None:
-            print(f"\n---\n[积分] 本次扣除 {used}, 剩余 {after}", file=sys.stderr)
+            print(f"\n---\n[金币] 本次扣除 {used}, 剩余 {after}", file=sys.stderr)
         return
 
     err = resp.get("error", {}) if isinstance(resp, dict) else {}
@@ -208,8 +208,8 @@ def cmd_reading(args):
     elif status == 402:
         need, have = err.get("need"), err.get("have")
         print(
-            f"积分不足 (402, 需 {need} / 有 {have}), 未扣费。\n"
-            "请到 https://www.fatestar.top 查看当前积分与可用选项。\n"
+            f"金币不足 (402, 需 {need} / 有 {have}), 未扣费。\n"
+            "请到 https://www.fatestar.top 查看当前金币与可用选项。\n"
             "不要自动重试 `reading`；现在可改用免费 `chart` 拿命盘数据。",
             file=sys.stderr,
         )

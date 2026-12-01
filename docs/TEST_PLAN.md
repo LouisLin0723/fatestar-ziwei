@@ -6,17 +6,17 @@
 
 - `chart` 本命盘（公历 / 农历 / 真太阳时）
 - `transits` 6 层运限 + 流年目标
-- `reading` 郑大钱解读（有 Key / 未配置 Key 引导 / 402 积分用完）
+- `reading` 郑大钱解读（有 Key / 未配置 Key 引导 / 402 金币用完）
 - `doc` 离线接口规范渲染
 - 错误处理（坏参数 / 未知命令）
 - 中文输出无乱码（尤其 PowerShell 5.1，需 UTF-8 BOM）
 - 每个网络请求都带 `X-FateStar-Client: skill/2.3.0`
-- 配置 Key 后，免费 chart/transits 也带 Authorization，但仍不扣积分
+- 配置 Key 后，免费 chart/transits 也带 Authorization，但仍不扣金币
 
 ## 前置条件
 
 1. 已探测可用 runtime，或 `runtime.conf` 就位（优先级 Python > Node.js > Shell）
-2. 真实 `reading` 测试必须先取得操作者明确批准并确认测试积分预算，再使用 `.env` 中的有效 `FSFSKey`；否则只测未配置 Key 的停止路径
+2. 真实 `reading` 测试必须先取得操作者明确批准并确认测试金币预算，再使用 `.env` 中的有效 `FSFSKey`；否则只测未配置 Key 的停止路径
 3. `generate.py --check` 应 exit 0（4 个 CLI 的公共块一致）
 
 ---
@@ -43,7 +43,7 @@
 |---|---|---|
 | 7 | `reading … --question "今年事业运？"`，**未配置 Key** | stderr 输出注册引导，exit code = 2 |
 | 8 | reading 缺 `--question` | stderr「--question is required」，exit 1 |
-| 9 | 经明确批准后，reading 使用有效 Key + 测试积分 | stdout 输出郑大钱解读全文；stderr 报实际扣除/剩余积分 |
+| 9 | 经明确批准后，reading 使用有效 Key + 测试金币 | stdout 输出郑大钱解读全文；stderr 报实际扣除/剩余金币 |
 | 10 | reading Key 无效（乱填 FSFSKeyxxx） | 401 提示去开发者中心，exit 1 |
 
 ## 第四组：doc + 错误处理

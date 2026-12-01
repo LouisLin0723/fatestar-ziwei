@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the public FateStar MCP contract without using paid reading credits."""
+"""Verify the public FateStar MCP contract without using paid reading coins."""
 
 import json
 import os
@@ -53,7 +53,7 @@ def rpc(method, params=None):
 def assert_tool_contract():
     result = rpc("tools/list")
     tools = {tool["name"]: tool for tool in result.get("tools", [])}
-    # The hosted server also exposes account tools (credits, saved charts).
+    # The hosted server also exposes account tools (coins, saved charts).
     # This check covers the three charting tools and requires them to be present.
     expected = {"ziwei_chart", "ziwei_transits", "ziwei_reading"}
     if not expected <= set(tools):
@@ -75,7 +75,7 @@ def assert_tool_contract():
 
     reading = tools["ziwei_reading"]["annotations"]
     if reading.get("readOnlyHint") is not False or reading.get("openWorldHint") is not True:
-        fail("ziwei_reading must disclose its external, credit-affecting behavior")
+        fail("ziwei_reading must disclose its external, coin-affecting behavior")
 
 
 def call_free_tool(name, arguments):

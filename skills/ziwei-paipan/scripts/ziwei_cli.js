@@ -143,7 +143,7 @@ async function cmdReading(args) {
   if (!apiKey) {
     process.stderr.write(
       "郑大钱解读需要 FSFSKey（尚未配置）。\n" +
-      "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领积分 →\n" +
+      "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领金币 →\n" +
       "开发者中心创建 FSFSKey → 写进 .env (FATESTAR_API_KEY=) 或用 --api_key 传入。\n" +
       "在此之前可用 `chart` 免费排盘，再由 Agent 自身模型解释。\n"
     );
@@ -168,7 +168,7 @@ async function cmdReading(args) {
     }
     process.stdout.write(data.reading + "\n");
     if (data.creditsUsed !== undefined || data.balanceAfter !== undefined) {
-      process.stderr.write(`\n---\n[积分] 本次扣除 ${data.creditsUsed}, 剩余 ${data.balanceAfter}\n`);
+      process.stderr.write(`\n---\n[金币] 本次扣除 ${data.creditsUsed}, 剩余 ${data.balanceAfter}\n`);
     }
     return;
   }
@@ -177,8 +177,8 @@ async function cmdReading(args) {
     process.stderr.write("Key 无效或已失效 (401)。请到 https://www.fatestar.top 开发者中心确认或重新申请 FSFSKey。\n");
   } else if (status === 402) {
     process.stderr.write(
-      `积分不足 (402, 需 ${err.need} / 有 ${err.have}), 未扣费。\n` +
-      "请到 https://www.fatestar.top 查看当前积分与可用选项。\n" +
+      `金币不足 (402, 需 ${err.need} / 有 ${err.have}), 未扣费。\n` +
+      "请到 https://www.fatestar.top 查看当前金币与可用选项。\n" +
       "不要自动重试 `reading`；现在可改用免费 `chart` 拿命盘数据。\n"
     );
   } else {

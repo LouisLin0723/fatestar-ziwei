@@ -164,7 +164,7 @@ cmd_reading() {
   if [ -z "$key" ]; then
     {
       echo "郑大钱解读需要 FSFSKey（尚未配置）。"
-      echo "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领积分 →"
+      echo "请到 https://www.fatestar.top 注册免费会员 → 做新手任务领金币 →"
       echo "开发者中心创建 FSFSKey → 写进 .env (FATESTAR_API_KEY=) 或用 --api_key 传入。"
       echo "在此之前可用 \`chart\` 免费排盘，再由 Agent 自身模型解释。"
     } >&2
@@ -177,7 +177,7 @@ cmd_reading() {
       if [ -z "$reading" ]; then echo "郑大钱解读失败：空回复（未扣费），请重试。" >&2; exit 1; fi
       printf '%s\n' "$reading"
       local used after; used=$(printf '%s' "$RESP_BODY" | jq -r '.data.creditsUsed // empty'); after=$(printf '%s' "$RESP_BODY" | jq -r '.data.balanceAfter // empty')
-      echo "" >&2; echo "---" >&2; echo "[积分] 本次扣除 $used, 剩余 $after" >&2
+      echo "" >&2; echo "---" >&2; echo "[金币] 本次扣除 $used, 剩余 $after" >&2
     else
       # No jq: emit the raw JSON; the agent can read .data.reading itself.
       printf '%s\n' "$RESP_BODY"
@@ -190,8 +190,8 @@ cmd_reading() {
       local need have
       if has_jq; then need=$(printf '%s' "$RESP_BODY" | jq -r '.error.need // empty'); have=$(printf '%s' "$RESP_BODY" | jq -r '.error.have // empty'); fi
       {
-        echo "积分不足 (402, 需 ${need:-?} / 有 ${have:-?}), 未扣费。"
-        echo "请到 https://www.fatestar.top 查看当前积分与可用选项。"
+        echo "金币不足 (402, 需 ${need:-?} / 有 ${have:-?}), 未扣费。"
+        echo "请到 https://www.fatestar.top 查看当前金币与可用选项。"
         echo "不要自动重试 \`reading\`；现在可改用免费 \`chart\` 拿命盘数据。"
       } >&2;;
     *) err_from "$RESP_BODY" "$RESP_STATUS";;

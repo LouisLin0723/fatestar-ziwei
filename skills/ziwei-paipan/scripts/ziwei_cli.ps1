@@ -127,7 +127,7 @@ function Cmd-Reading($a) {
     $apiKey = Get-ApiKey $a
     if (-not $apiKey) {
         [Console]::Error.WriteLine("郑大钱解读需要 FSFSKey（尚未配置）。")
-        [Console]::Error.WriteLine("请到 https://www.fatestar.top 注册免费会员 → 做新手任务领积分 →")
+        [Console]::Error.WriteLine("请到 https://www.fatestar.top 注册免费会员 → 做新手任务领金币 →")
         [Console]::Error.WriteLine("开发者中心创建 FSFSKey → 写进 .env (FATESTAR_API_KEY=) 或用 --api_key 传入。")
         [Console]::Error.WriteLine("在此之前可用 ``chart`` 免费排盘，再由 Agent 自身模型解释。")
         exit 2
@@ -141,7 +141,7 @@ function Cmd-Reading($a) {
         try { $d = ($r.raw | ConvertFrom-Json).data } catch {}
         if (-not $d -or -not $d.reading) { [Console]::Error.WriteLine("郑大钱解读失败：空回复（未扣费），请重试。"); exit 1 }
         Write-Output $d.reading
-        [Console]::Error.WriteLine("`n---`n[积分] 本次扣除 $($d.creditsUsed), 剩余 $($d.balanceAfter)")
+        [Console]::Error.WriteLine("`n---`n[金币] 本次扣除 $($d.creditsUsed), 剩余 $($d.balanceAfter)")
         return
     }
     if ($r.status -eq 401) {
@@ -149,8 +149,8 @@ function Cmd-Reading($a) {
     } elseif ($r.status -eq 402) {
         $need = $null; $have = $null
         try { $e = ($r.raw | ConvertFrom-Json).error; $need = $e.need; $have = $e.have } catch {}
-        [Console]::Error.WriteLine("积分不足 (402, 需 $need / 有 $have), 未扣费。")
-        [Console]::Error.WriteLine("请到 https://www.fatestar.top 查看当前积分与可用选项。")
+        [Console]::Error.WriteLine("金币不足 (402, 需 $need / 有 $have), 未扣费。")
+        [Console]::Error.WriteLine("请到 https://www.fatestar.top 查看当前金币与可用选项。")
         [Console]::Error.WriteLine("不要自动重试 ``reading``；现在可改用免费 ``chart`` 拿命盘数据。")
     } else {
         Err-From $r.raw $r.status

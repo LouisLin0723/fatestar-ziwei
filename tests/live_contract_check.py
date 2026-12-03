@@ -106,6 +106,9 @@ def assert_chart_and_transits():
         fail("canonical chart must contain 12 palaces")
     if chart.get("基础", {}).get("命宫地支") != "卯":
         fail("canonical chart life-palace regression: expected 卯")
+    rule_code = chart.get("基础", {}).get("排盘规则码") or ""
+    if not rule_code.startswith("FS1-"):
+        fail(f"canonical chart must report an FS1- rule code: got {rule_code!r}")
     expected_sihua = {"化禄": "太阳", "化权": "武曲", "化科": "天同", "化忌": "太阴"}
     actual_sihua = {
         key: chart.get("本命四化", {}).get(key, {}).get("星") for key in expected_sihua

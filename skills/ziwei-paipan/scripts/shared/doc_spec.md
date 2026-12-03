@@ -32,7 +32,7 @@
 | --minute | int | 否 | 出生分钟 0-59（配合 --longitude 做真太阳时；生在立春或其他「节」当天时，也用来判断真实出生四柱的年柱 / 月柱） |
 | --calendar | string | 否 | solar（默认）/ lunar |
 | --leap | flag | 否 | 闰月（仅 --calendar lunar 有效） |
-| --longitude | float | 否 | 出生地经度（东经正、西经负），启用真太阳时修正 |
+| --longitude | float | 否 | 出生地经度（东经正、西经负），启用真太阳时修正（经度＋均时差，依日期最多差约 16 分钟）。输出的 `基础.排盘规则码` / `基础.排盘规则` 会写明用了哪些排盘规则 |
 | --tz | float | 否 | 时区偏移（UTC+8 = 8），配合 --longitude |
 | --api_key | string | 否 | 可选 FSFSKey；免费排盘仅用于用户归属，不触发扣费 |
 

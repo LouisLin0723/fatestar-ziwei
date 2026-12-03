@@ -23,7 +23,7 @@ Natal charts and six-level transits work anonymously. The optional Zheng Da Qian
 Solar 1990-7-23 | Lunar 一九九〇年六月初二
 Five-elements class 土五局 | Life ruler 文曲 | Body ruler 火星
 Life palace 己卯 | 廉贞 (平), 破军 (陷)
-12 palaces | 5 detected patterns | 4 natal transformations
+12 palaces | 1 detected pattern | 4 natal transformations
 ```
 
 After installing the Skill or connecting the MCP endpoint, tell your agent:
@@ -32,8 +32,8 @@ After installing the Skill or connecting the MCP endpoint, tell your agent:
 
 The agent calls FateStar and returns:
 
-- a natal chart with 12 palaces, stars, brightness, and Four Transformations;
-- true-solar-time correction when longitude and timezone are supplied;
+- a natal chart with 12 palaces, stars, classical brightness, and Four Transformations;
+- true-solar-time correction (longitude and equation of time) when longitude and timezone are supplied;
 - decade, minor-cycle, annual, monthly, daily, and hourly transits;
 - an optional Zheng Da Qian reading when a valid key and coins are available.
 
@@ -120,9 +120,9 @@ All three routes use the same FateStar engine. Pick the interface that fits your
 
 | Capability | Cost | Notes |
 | --- | --- | --- |
-| Natal chart | Free | Solar or lunar input, 12 palaces, 102 stars, brightness, Four Transformations |
+| Natal chart | Free | Solar or lunar input, 12 palaces, 102 stars, brightness for the 22 stars the 《紫微斗数全书》 records palace by palace, Four Transformations, and a rule code that names the charting rules |
 | Six-level transits | Free | Decade, minor cycle, year, month, day, and hour. Monthly, daily, and hourly Four Transformations use the real calendar stem, cross-checked against iztro |
-| True solar time | Free | Enabled with longitude and timezone input |
+| True solar time | Free | Longitude and equation of time; enabled with longitude and timezone input |
 | Zheng Da Qian reading | Coins | FateStar knowledge engine and hosted reading service |
 
 The Skill ships Python, Node.js, PowerShell, and Bash clients. Python and Node.js use their standard libraries and require no package install.

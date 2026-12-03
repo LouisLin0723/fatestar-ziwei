@@ -1,5 +1,17 @@
 # Changelog
 
+## Hosted engine - 2026-12-02 (rule code, equation of time, 旬空, brightness, patterns)
+
+No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:
+
+- **New fields `基础.排盘规则码` and `基础.排盘规则`.** A short code such as `FS1-1010` and a plain-text line name the rules the chart was drawn with: the late Zi hour rule, the leap-month split, and whether true solar time was applied. The same birth data under the same code gives the same chart.
+- **True solar time now includes the equation of time.** With `--longitude`, the birth time is corrected for longitude and for the equation of time, which moves it by up to about 16 minutes depending on the date. Example: 1990-11-03 08:50 at 120°E with `--tz 8` is now 09:06 true solar time, so the hour pillar is 乙巳 and the life palace is 巳; with the longitude correction alone it stayed in the 辰 hour (甲辰, life palace 午). Without `--longitude` nothing changes.
+- **New minor star `旬空` in `杂曜`.** It marks the palace left over in the birth year's ten-day cycle (旬) that matches the year branch's yin or yang. `空亡` is unchanged: it is the 截空 (截路空亡) marker, not 旬空. Cross-checked against iztro on 300 random charts and against 文墨天机 2.5.9.
+- **`亮度` is now given only for the 22 stars whose palace-by-palace brightness the 《紫微斗数全书》 records:** the 14 major stars, 文昌, 文曲, 禄存, 天马, 擎羊, 陀罗, 火星, and 铃星. 左辅, 右弼, 天魁, 天钺, 地空, 地劫, and the minor stars no longer carry a `亮度` value; their old values (for example 左辅 and 右弼 temple in all 12 palaces) had no classical source.
+- **`格局` now comes from one rule set centered on the life palace.** Each pattern follows its classical definition (in the life palace, in the life and body palaces, or meeting the life palace). An auspicious pattern whose life palace also meets 煞 stars or 化忌 counts as broken and is left out. When two patterns overlap, only the higher one is listed (for example 百官朝拱 over 君臣庆会). Whole-chart structures such as 杀破狼 or 日月反背 are no longer listed as patterns. `星曜` lists the stars that trigger the pattern. On 5,000 sample charts the average went from 4.82 to 0.97 patterns per chart, and no pattern appears on more than 30% of charts (the most common, 机月同梁, on 13%).
+- The live contract check now asserts that the canonical chart reports an `FS1-` rule code.
+- Docs: `--longitude` notes the equation of time; the README example and the brightness description are updated.
+
 ## Hosted engine - 2026-12-02 (late Zi hour)
 
 No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:

@@ -92,6 +92,8 @@ No local server is required. Add the remote endpoint to a client that supports S
 
 The endpoint exposes `ziwei_chart`, `ziwei_transits`, and `ziwei_reading`. The first two tools are free and anonymous.
 
+Charts use the San He (三合派) rules by default. `ziwei_chart` and `ziwei_transits` take an optional `school` that selects one of 7 school presets (`sanhe`, `quanshu`, `zhongzhou_wang`, `qintian`, `beipai`, `feixing`, `wenmo`), and every MCP chart states the school it used. The Skill and the REST endpoints below always use the default San He rules.
+
 `tools/list` declares an `outputSchema` and behavior annotations for every tool. Successful calls return both native `structuredContent` and legacy JSON text, so newer agents can consume typed fields while older clients keep working.
 
 The server is listed in the official MCP Registry as [`io.github.LouisLin0723/fatestar-ziwei`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.LouisLin0723%2Ffatestar-ziwei).

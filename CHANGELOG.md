@@ -1,5 +1,14 @@
 # Changelog
 
+## Hosted engine - 2026-12-04 (school presets)
+
+No change to the Skill or the REST endpoints `/api/ziwei` and `/api/ziwei/reading`: they still use the default San He rules. The hosted MCP tools changed:
+
+- **`ziwei_chart` and `ziwei_transits` take an optional `school`.** It selects one of 7 presets: `sanhe` (San He, default), `quanshu` (Quan Shu), `zhongzhou_wang` (Zhong Zhou, Wang Ting Zhi), `qintian` (Lu Bin Zhao / Qin Tian Men), `beipai` (Bei Pai), `feixing` (Fei Xing), and `wenmo` (same as 文墨天机's default). An optional `starRules` overrides single items on top of a preset. Leaving both out gives the same chart as before.
+- **Every MCP chart states its school** in two new optional output fields: `school` and `ruleCode` (`FS1-` for the default rules, `FS2-` when a school or star rule differs from the default).
+- `ziwei_reading` does not take a school.
+- The default (San He) Geng-stem Si Hua stays 太阳化禄 / 武曲化权 / 天同化科 / 太阴化忌. This is a modern common reading not found in the classical texts: the Wikisource text of 《紫微斗数全书》 gives 天同化忌 with 太阴化科, and the 葆和堂 edition gives 天相化忌. Other schools differ.
+
 ## Hosted engine - 2026-12-02 (rule code, equation of time, 旬空, brightness, patterns)
 
 No client change; the Skill, MCP tools, and REST parameters are the same. The hosted engine changed:

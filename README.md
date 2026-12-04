@@ -17,18 +17,18 @@ Natal charts and six-level transits work anonymously. The optional Zheng Da Qian
 
 ## Try it now
 
-[Open a live anonymous chart response](https://www.fatestar.top/api/ziwei?year=1990&month=7&day=23&hour=8&gender=male). No account or API key is required. Selected fields from that response:
+[Open a live anonymous chart response](https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male). No account or API key is required. Selected fields from that response:
 
 ```text
-Solar 1990-7-23 | Lunar 一九九〇年六月初二
-Five-elements class 土五局 | Life ruler 文曲 | Body ruler 火星
-Life palace 己卯 | 廉贞 (平), 破军 (陷)
+Solar 2000-2-4 | Lunar 一九九九年腊月廿九
+Five-elements class 土五局 | Life ruler 破军 | Body ruler 天同
+Life palace 庚午 | 紫微 (庙)
 12 palaces | 1 detected pattern | 4 natal transformations
 ```
 
 After installing the Skill or connecting the MCP endpoint, tell your agent:
 
-> Create a Zi Wei Dou Shu chart for a man born on July 23, 1990 at 8:00 AM, then show his 2026 transits.
+> Create a Zi Wei Dou Shu chart for a man born on February 4, 2000 at 1:00 PM, then show his 2026 transits.
 
 The agent calls FateStar and returns:
 
@@ -103,7 +103,7 @@ The server is listed in the official MCP Registry as [`io.github.LouisLin0723/fa
 Run a free chart request without an account:
 
 ```bash
-curl "https://www.fatestar.top/api/ziwei?year=1990&month=7&day=23&hour=8&gender=male"
+curl "https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male"
 ```
 
 Full API and client documentation: [fatestar.top/docs](https://www.fatestar.top/docs)
@@ -136,16 +136,16 @@ Run these commands from the installed `ziwei-paipan` Skill directory:
 ```bash
 # Free natal chart
 python scripts/ziwei_cli.py chart \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male
+  --year 2000 --month 2 --day 4 --hour 13 --gender male
 
 # Free 2026 transits
 python scripts/ziwei_cli.py transits \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male \
+  --year 2000 --month 2 --day 4 --hour 13 --gender male \
   --target-year 2026
 
 # Hosted reading, requires FATESTAR_API_KEY
 python scripts/ziwei_cli.py reading \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male \
+  --year 2000 --month 2 --day 4 --hour 13 --gender male \
   --question "Should I change jobs this year?"
 ```
 

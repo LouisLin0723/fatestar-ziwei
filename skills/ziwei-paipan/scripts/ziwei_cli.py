@@ -267,9 +267,9 @@ def build_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=(
             "examples:\n"
-            "  ziwei chart --year 1990 --month 7 --day 23 --hour 8 --gender male\n"
-            "  ziwei transits --year 1990 --month 7 --day 23 --hour 8 --gender male --target-year 2026\n"
-            "  ziwei reading --year 1990 --month 7 --day 23 --hour 8 --gender male --question \"今年事业运?\"\n"
+            "  ziwei chart --year 2000 --month 2 --day 4 --hour 13 --gender male\n"
+            "  ziwei transits --year 2000 --month 2 --day 4 --hour 13 --gender male --target-year 2026\n"
+            "  ziwei reading --year 2000 --month 2 --day 4 --hour 13 --gender male --question \"今年事业运?\"\n"
         ),
     )
     sub = parser.add_subparsers(dest="command", help="Available commands")

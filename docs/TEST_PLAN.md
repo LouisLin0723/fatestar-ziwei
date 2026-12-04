@@ -25,7 +25,7 @@
 
 | # | 需求 | 预期 |
 |---|---|---|
-| 1 | `chart --year 1990 --month 7 --day 23 --hour 8 --gender male` | JSON，顶层含 `"data"`，内有 `基础` / `十二宫` / `本命四化` |
+| 1 | `chart --year 2000 --month 2 --day 4 --hour 13 --gender male` | JSON，顶层含 `"data"`，内有 `基础` / `十二宫` / `本命四化` |
 | 2 | 农历：加 `--calendar lunar` | 正常出盘 JSON |
 | 3 | 真太阳时：加 `--minute 30 --longitude 121.5 --tz 8` | 正常出盘，`输入.真太阳时` = 已启用 |
 | 4 | 女命：`--gender female` | 正常出盘 |

@@ -100,16 +100,16 @@ HUA_LU_BY_STEM = {
 
 
 def assert_chart_and_transits():
-    birth = {"year": 1990, "month": 7, "day": 23, "hour": 8, "gender": "male"}
+    birth = {"year": 2000, "month": 2, "day": 4, "hour": 13, "gender": "male"}
     chart = call_free_tool("ziwei_chart", birth)
     if len(chart.get("十二宫", [])) != 12:
         fail("canonical chart must contain 12 palaces")
-    if chart.get("基础", {}).get("命宫地支") != "卯":
-        fail("canonical chart life-palace regression: expected 卯")
+    if chart.get("基础", {}).get("命宫地支") != "午":
+        fail("canonical chart life-palace regression: expected 午")
     rule_code = chart.get("基础", {}).get("排盘规则码") or ""
     if not rule_code.startswith("FS1-"):
         fail(f"canonical chart must report an FS1- rule code: got {rule_code!r}")
-    expected_sihua = {"化禄": "太阳", "化权": "武曲", "化科": "天同", "化忌": "太阴"}
+    expected_sihua = {"化禄": "武曲", "化权": "贪狼", "化科": "天梁", "化忌": "文曲"}
     actual_sihua = {
         key: chart.get("本命四化", {}).get(key, {}).get("星") for key in expected_sihua
     }

@@ -17,18 +17,18 @@
 
 ## 立即体验
 
-[打开一份实时匿名命盘结果](https://www.fatestar.top/api/ziwei?year=1990&month=7&day=23&hour=8&gender=male)，无需注册或 API Key。下面是这份结果中的部分字段：
+[打开一份实时匿名命盘结果](https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male)，无需注册或 API Key。下面是这份结果中的部分字段：
 
 ```text
-阳历 1990-7-23 | 农历 一九九〇年六月初二
-五行局 土五局 | 命主 文曲 | 身主 火星
-命宫 己卯 | 廉贞（平）、破军（陷）
+阳历 2000-2-4 | 农历 一九九九年腊月廿九
+五行局 土五局 | 命主 破军 | 身主 天同
+命宫 庚午 | 紫微（庙）
 十二宫 12 个 | 检出格局 1 个 | 本命四化 4 个
 ```
 
 装好 Skill 或连上 MCP 后，直接对 Agent 说：
 
-> 帮我排 1990 年 7 月 23 日早上 8 点出生男性的紫微盘，再看 2026 年运限。
+> 帮我排 2000 年 2 月 4 日下午 1 点出生男性的紫微盘，再看 2026 年运限。
 
 Agent 会调用 FateStar，并返回：
 
@@ -97,7 +97,7 @@ gh skill install LouisLin0723/fatestar-ziwei ziwei-paipan --agent cursor --scope
 无需注册即可执行免费排盘：
 
 ```bash
-curl "https://www.fatestar.top/api/ziwei?year=1990&month=7&day=23&hour=8&gender=male"
+curl "https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male"
 ```
 
 完整 API 与客户端文档：[fatestar.top/docs](https://www.fatestar.top/docs)
@@ -130,16 +130,16 @@ Skill 提供 Python、Node.js、PowerShell、Bash 四套客户端。Python 与 N
 ```bash
 # 免费本命盘
 python scripts/ziwei_cli.py chart \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male
+  --year 2000 --month 2 --day 4 --hour 13 --gender male
 
 # 免费查看 2026 年六层运限
 python scripts/ziwei_cli.py transits \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male \
+  --year 2000 --month 2 --day 4 --hour 13 --gender male \
   --target-year 2026
 
 # 郑大钱解读，需要 FATESTAR_API_KEY
 python scripts/ziwei_cli.py reading \
-  --year 1990 --month 7 --day 23 --hour 8 --gender male \
+  --year 2000 --month 2 --day 4 --hour 13 --gender male \
   --question "看我今年事业运，该不该换工作？"
 ```
 

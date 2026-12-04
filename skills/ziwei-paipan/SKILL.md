@@ -38,13 +38,13 @@ If `<skill_dir>/runtime.conf` exists, follow its configured runtime and command.
 
 ```bash
 # Free natal chart
-<cmd> chart --year 1990 --month 7 --day 23 --hour 8 --gender male
+<cmd> chart --year 2000 --month 2 --day 4 --hour 13 --gender male
 
 # Free transits for 2026
-<cmd> transits --year 1990 --month 7 --day 23 --hour 8 --gender male --target-year 2026
+<cmd> transits --year 2000 --month 2 --day 4 --hour 13 --gender male --target-year 2026
 
 # Optional hosted reading; confirm possible coin use first
-<cmd> reading --year 1990 --month 7 --day 23 --hour 8 --gender male --question "Should I change jobs this year?"
+<cmd> reading --year 2000 --month 2 --day 4 --hour 13 --gender male --question "Should I change jobs this year?"
 ```
 
 ## Handle keys and failures

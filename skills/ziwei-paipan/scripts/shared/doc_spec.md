@@ -98,27 +98,27 @@ FateStar 解读路径：知识引擎 + 郑大钱人格。只有用户明确选�
 
 ### 本命盘（免费）
 ```bash
-{{LANG_INVOKE}} chart --year 1990 --month 7 --day 23 --hour 8 --gender male
+{{LANG_INVOKE}} chart --year 2000 --month 2 --day 4 --hour 13 --gender male
 ```
 
 ### 真太阳时精修
 ```bash
-{{LANG_INVOKE}} chart --year 1990 --month 7 --day 23 --hour 8 --minute 30 --gender male --longitude 121.5 --tz 8
+{{LANG_INVOKE}} chart --year 2000 --month 2 --day 4 --hour 13 --minute 0 --gender male --longitude 121.47 --tz 8
 ```
 
 ### 2026 流年运限（免费）
 ```bash
-{{LANG_INVOKE}} transits --year 1990 --month 7 --day 23 --hour 8 --gender male --target-year 2026
+{{LANG_INVOKE}} transits --year 2000 --month 2 --day 4 --hour 13 --gender male --target-year 2026
 ```
 
 ### 问郑大钱（付费，需 FSFSKey）
 ```bash
-{{LANG_INVOKE}} reading --year 1990 --month 7 --day 23 --hour 8 --gender male --question "看我今年的事业运，该不该跳槽？"
+{{LANG_INVOKE}} reading --year 2000 --month 2 --day 4 --hour 13 --gender male --question "看我今年的事业运，该不该跳槽？"
 ```
 
 ### 农历输入
 ```bash
-{{LANG_INVOKE}} chart --year 1990 --month 6 --day 2 --hour 8 --gender male --calendar lunar
+{{LANG_INVOKE}} chart --year 1999 --month 12 --day 29 --hour 13 --gender male --calendar lunar
 ```
 
 ---

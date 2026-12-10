@@ -15,6 +15,13 @@ A Zi Wei-focused hosted MCP for AI agents. One URL; no local server, package ins
 
 Natal charts and six-level transits work anonymously. The optional Zheng Da Qian reading uses a FateStar API key and coins.
 
+## Accuracy
+
+The chart engine is checked against a public benchmark: 1,200 fixed birth moments (leap months, the Zi hour, month and year boundaries, 1901–2100) scored field by field against an independently written reference engine. Under its own school settings FateStar agreed on every chart (2026-12-10). The same page lists the other tools tested, a language model without tools, and the school differences (leap months, Geng- and Ren-year transformations) that make sites disagree.
+
+- Results: [chart accuracy benchmark](https://www.fatestar.top/ziwei-doushu/learn/benchmark) ([简体](https://www.fatestar.top/ziwei-benchmark), [繁體](https://www.fatestar.top/zh-TW/ziwei-benchmark))
+- Tasks, reference engine, raw outputs and scoring code: [LouisLin0723/ziwei-bench](https://github.com/LouisLin0723/ziwei-bench)
+
 ## Try it now
 
 [Open a live anonymous chart response](https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male). No account or API key is required. Selected fields from that response:

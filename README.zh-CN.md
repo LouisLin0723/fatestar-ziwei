@@ -15,6 +15,14 @@
 
 本命盘与六层运限免费、支持匿名调用。「郑大钱」解读需要 FateStar API Key，并按金币规则计费。
 
+
+## 排盘准确度
+
+排盘引擎有公开评测：1,200 个固定出生时刻（含闰月、子时、月界年界、1901–2100 年），逐栏位对照一套独立撰写的参考引擎。按本工具自己的流派设定，整张命盘全部一致（2026-12-10）。评测页也列出其他受测工具、不接工具的大模型，以及让各站结果不同的流派差异（闰月、庚年与壬年四化）。
+
+- 结果：[紫微斗数排盘准确度评测](https://www.fatestar.top/ziwei-benchmark)（[繁體](https://www.fatestar.top/zh-TW/ziwei-benchmark)、[English](https://www.fatestar.top/ziwei-doushu/learn/benchmark)）
+- 题库、参考引擎、原始输出与计分程式：[LouisLin0723/ziwei-bench](https://github.com/LouisLin0723/ziwei-bench)
+
 ## 立即体验
 
 [打开一份实时匿名命盘结果](https://www.fatestar.top/api/ziwei?year=2000&month=2&day=4&hour=13&gender=male)，无需注册或 API Key。下面是这份结果中的部分字段：
